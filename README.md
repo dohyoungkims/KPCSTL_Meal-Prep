@@ -31,7 +31,7 @@ git diff -- site/schedule.json
 
 ```sh
 git add -- site/schedule.json
-git commit -m "승인된 애찬 순서 갱신"
+git commit --only -m "승인된 애찬 순서 갱신" -- site/schedule.json
 git push origin main
 ```
 
