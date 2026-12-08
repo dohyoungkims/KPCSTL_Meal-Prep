@@ -81,6 +81,9 @@
   function render({keepOpen=false}={}) {
     const open=keepOpen?[...document.querySelectorAll('#days .day[open]')].map(d=>d.id):[];
     const list=$('days'),frag=document.createDocumentFragment();
+    list.classList.toggle('annual-months', state.annual);
+    if (state.annual) delete list.dataset.month;
+    else list.dataset.month = String(state.month);
     $('monthly').setAttribute('aria-pressed',String(!state.annual));
     $('annual').setAttribute('aria-pressed',String(state.annual));
     $('annual-label').hidden=!state.annual;$('date-nav').hidden=state.annual;
@@ -93,6 +96,7 @@
         const subset=selected.filter(d=>monthOf(d.date)===month);
         if (!subset.length) continue;
         const section=el('section','month-block'),head=el('h3',null,month+'월');
+        section.dataset.month = String(month);
         head.append(el('small',null,subset.length+'회'));section.append(head,...subset.map(dayRow));frag.append(section);
       }
     } else if (count) frag.append(...selected.map(dayRow));
@@ -105,7 +109,9 @@
     const print=$('print-roster'),title=el('h1',null,state.year+' 주일 애찬 순서표'),org=el('p',null,'세인트루이스 한인장로교회  /  교내봉사부');
     const grid=el('div','print-months');
     for(let m=1;m<13;m++){
-      const sec=el('section'),heading=el('h2',null,m+'월');sec.append(heading);
+      const sec=el('section'),heading=el('h2',null,m+'월');
+      sec.dataset.month = String(m);
+      sec.append(heading);
       state.days.filter(d=>monthOf(d.date)===m).forEach(d=>{
         const line=el('div','print-day'),assignment=el('div','print-assignment');
         assignment.append(el('b',null,d.team));
