@@ -1,0 +1,13 @@
+.request-page{height:100vh;height:100dvh;min-height:290px;display:flex;flex-direction:column;overflow:hidden}
+.request-page .mast{flex-shrink:0}.request-page .mast-inner{min-height:66px}
+.back-link{min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:14px;font-weight:650}.back-link:hover,.request-help a:hover{text-decoration:underline;text-underline-offset:3px}
+.request-main{width:min(850px,calc(100% - 64px));margin-inline:auto;min-height:0;flex:1;display:flex;flex-direction:column}
+.request-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:22px 0 18px;flex-shrink:0}.request-intro h1{font:680 clamp(30px,3.8vw,44px)/1.25 var(--sans);letter-spacing:-.035em}.request-intro .section-label{margin-bottom:5px}
+.request-selection{font-size:14px;line-height:1.55;color:var(--muted);font-weight:600;text-align:right;overflow-wrap:anywhere}
+.form-window{flex:1;min-height:0;background:white;border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:3px;overflow:hidden}
+.form-window iframe{display:block;height:100%;width:100%;margin:0;border:0;background:white}
+.request-help{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-shrink:0;font-size:12px;color:var(--muted);line-height:1.4;padding-bottom:env(safe-area-inset-bottom)}
+.request-help a{color:var(--rust);font-weight:650;display:inline-flex;min-height:40px;align-items:center;gap:4px}
+@media(max-width:600px){.request-page .mast-inner{min-height:55px}.request-page .brand img{width:97px}.back-link{font-size:13px}.request-main{width:100%}.request-intro{padding:11px 16px;gap:6px;align-items:center}.request-intro h1{font-size:26px}.request-intro .section-label{display:none}.request-selection{font-size:11px;max-width:46%;text-wrap:balance}.form-window{border-inline:0;border-radius:0}.request-help{padding-inline:15px}.request-help a{min-height:35px}}
+@media(max-height:480px){.request-page .mast-inner{min-height:43px}.request-page .brand img{width:77px}.request-intro{padding-block:5px}.request-intro .section-label{display:none}.request-intro h1{font-size:21px}.request-help a{min-height:28px}}
+@media(max-width:470px){.request-intro{display:grid;justify-content:stretch;gap:3px;padding-block:9px}.request-intro h1{font-size:24px;white-space:nowrap}.request-selection{max-width:none;text-align:left;font-size:12px}}

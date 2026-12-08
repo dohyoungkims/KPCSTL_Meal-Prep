@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#153f33">
+  <meta name="description" content="세인트루이스 한인장로교회 2027년 주일 애찬 순서표. 담당 순과 봉사 날짜를 확인하고 일정 변경을 요청하세요.">
+  <title>2027 주일 애찬 순서표 | 세인트루이스 한인장로교회</title>
+  <link rel="icon" href="./assets/church.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./request.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#schedule">순서표 바로가기</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top" aria-label="세인트루이스 한인장로교회 애찬 순서표 첫 화면"><img src="./assets/church.png" alt="세인트루이스 한인장로교회" width="190" height="71"></a>
+      <nav aria-label="주요 메뉴"><a href="#schedule">애찬 순서표</a><a href="#operations">봉사 안내</a></nav>
+      <button type="button" class="request-head" id="request-global">일정 변경 요청 <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-type">
+        <p class="eyebrow"><span class="rule"></span> 교내봉사부</p>
+        <h1 id="hero-title"><span class="year">2027</span><span>주일 애찬</span></h1>
+        <p class="hero-meta"><span class="hero-church">세인트루이스 한인장로교회 <b aria-hidden="true">/</b> </span>주일 점심 봉사</p>
+      </div>
+      <figure class="hero-photo"><img src="./assets/meal.webp" alt="밥과 나물, 김치가 차려진 식탁" width="1250" height="625" fetchpriority="high"></figure>
+    </section>
+    <section class="next wrap" aria-labelledby="next-title">
+      <div class="next-label"><i aria-hidden="true"></i><h2 id="next-title">다음 애찬</h2></div>
+      <p id="next-value" aria-live="polite">일정을 불러오는 중입니다.</p>
+      <button type="button" id="next-open" hidden>담당 보기 <span aria-hidden="true">↓</span></button>
+    </section>
+    <section id="schedule" class="wrap schedule" aria-labelledby="schedule-title">
+      <div class="section-top">
+        <h2 id="schedule-title">애찬 순서표</h2>
+        <div class="segments" aria-label="일정 보기"><button id="monthly" type="button" aria-pressed="true">월별</button><button id="annual" type="button" aria-pressed="false">연간</button></div>
+      </div>
+      <div class="toolbar">
+        <div class="date-nav" id="date-nav">
+          <button id="previous" class="arrow" type="button" aria-label="지난달"><span aria-hidden="true">‹</span></button>
+          <div class="month-wrap"><label class="sr" for="month">조회할 월</label><select id="month"></select><span aria-hidden="true">⌄</span></div>
+          <button id="following" class="arrow" type="button" aria-label="다음 달"><span aria-hidden="true">›</span></button>
+        </div>
+        <p id="annual-label" class="annual-label" hidden>2027년 전체</p>
+        <div class="team-select"><label for="team">담당 순</label><select id="team"><option value="">전체 순 / 부서</option></select></div>
+      </div>
+      <noscript><p>순서표를 열려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+      <p id="schedule-status" class="sr" aria-live="polite"></p>
+      <div id="days" aria-busy="true"><p class="empty">일정을 불러오는 중입니다.</p></div>
+      <button id="print" type="button" class="text-action print-action" hidden>연간 순서표 인쇄 / PDF</button>
+    </section>
+    <section id="operations" class="ops" aria-labelledby="ops-title">
+      <div class="wrap ops-grid">
+        <div class="ops-intro"><h2 id="ops-title">봉사 안내</h2></div>
+        <div class="guides">
+          <details class="guide"><summary>애찬 준비와 정산 <span aria-hidden="true">+</span></summary><div class="guide-content"><p>봉사 전 주에 날짜와 메뉴를 확인해 주세요. 순에서 준비하는 식재료비와 공동 쌀값은 구분해 기록합니다. 봉사 후에는 영수증을 지출서에 첨부해 주세요.</p></div></details>
+          <details class="guide"><summary>봉사 날짜를 바꿀 때 <span aria-hidden="true">+</span></summary><div class="guide-content"><p>먼저 교환할 순과 날짜를 상의해 주세요. 두 순의 이름과 변경할 날짜를 알려주시면 교내봉사부가 확인한 뒤 순서표에 반영하고 박태진 목사님께 전달합니다.</p><button class="text-action" id="request-guide" type="button">일정 변경 요청 <span aria-hidden="true">↗</span></button></div></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>세인트루이스 한인장로교회</span><a href="#top">맨 위로 ↑</a></footer>
+  <div id="print-roster" aria-hidden="true"></div>
+</body>
+</html>
