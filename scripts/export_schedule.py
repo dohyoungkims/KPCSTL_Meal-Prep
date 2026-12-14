@@ -16,18 +16,19 @@ from zipfile import ZipFile
 YEAR = 2027
 MAX_FILE_SIZE = 8 * 1024 * 1024
 KINDS = {"순", "청년부", "절기"}
-STATUSES = {"확인 전", "확인 요청", "일정 확인", "교환 협의"}
 # Only display labels approved for the public planner belong here.
 TEAMS = {
     "샬롬", "코너스톤", "산돌", "새창조", "코이노니아", "임마누엘", "오직영광",
     "엘리에셀·로고스", "엘리에셀", "로고스", "디모데", "EM", "청년부",
     "브릿지 A그룹", "브릿지 B그룹", "봉사순 조율 중", "추수감사주일", "부활절",
+    "브릿지 김가네", "브릿지 심가네", "브릿지 조가네", "브릿지 이가네",
 }
 LEADERS = {"박철재", "안상남", "장지호", "안성배", "오규복", "양희진", "서진극",
            "김선중·노근형", "김선중", "노근형", "기영재", "김인호", "김미아"}
 YOUTH_UNIT = re.compile(r"(?:청년부\s*)?([1-9]|[A-D])\s*(조|팀|그룹)")
-SCHEDULE_HEADERS = {1: "주일", 2: "구분", 3: "담당 순 / 부서", 4: "순장명¹",
-                    5: "회신 상태", 13: "청년부 내부 담당"}
+# 청년부 serving groups named by their 순, e.g. "태영순 · 가영순"
+YOUTH_GROUPS = re.compile(r"[가-힣]{1,6}순(?: · [가-힣]{1,6}순){0,3}")
+SCHEDULE_HEADERS = {1: "주일", 2: "구분", 3: "담당 순 / 부서", 4: "순장명¹", 13: "청년부 내부 담당"}
 
 
 class InvalidSource(ValueError):
@@ -38,7 +39,7 @@ def label(value):
     return normalize("NFC", value.strip()) if isinstance(value, str) else ""
 
 
-def public_note(day, kind, team, status):
+def public_note(day, kind, team):
     if day == date(YEAR, 3, 28):
         role = "부활절에는 담당 순이 주일 아침 음식 준비를 마무리하고 식탁 세팅과 뒷정리를 맡습니다."
         return ("함께 섬길 인원이 많은 순을 조율하고 있습니다. " + role
@@ -48,11 +49,7 @@ def public_note(day, kind, team, status):
     if kind == "절기" and team == "추수감사주일":
         return "추수감사 애찬을 준비하는 주일입니다."
     if kind == "청년부":
-        if status == "일정 확인":
-            return "청년부에서 학기별로 내부 담당을 정합니다."
-        if day.month < 7:
-            return "봄 학기 청년부 요청 4회에 포함된 후보일입니다. 내부 담당은 청년부에서 정합니다."
-        return "가을 학기 청년부 후보일입니다. 횟수와 내부 담당은 청년부와 조율합니다."
+        return "청년부에서 학기별로 내부 담당을 정합니다."
     return ""
 
 
@@ -65,17 +62,16 @@ def read_days(sheet):
     days = []
     for row_number, row in enumerate(rows, 9):
         day = row[0].date() if isinstance(row[0], datetime) else row[0]
-        kind, team, leader, status = map(label, row[1:5])
-        if not isinstance(day, date) or kind not in KINDS or status not in STATUSES or team not in TEAMS:
-            raise InvalidSource(f"Review the date, category, public team label or status in schedule row {row_number}.")
+        kind, team, leader = map(label, row[1:4])
+        if not isinstance(day, date) or kind not in KINDS or team not in TEAMS:
+            raise InvalidSource(f"Review the date, category or public team label in schedule row {row_number}.")
         unit = YOUTH_UNIT.fullmatch(label(row[12])) if kind == "청년부" else None
         days.append({
             "date": day.isoformat(),
             "kind": kind,
             "team": team,
             "leader": leader if leader in LEADERS else "",
-            "status": status,
-            "note": public_note(day, kind, team, status),
+            "note": public_note(day, kind, team),
             "contact": "",
             "youthTeam": "".join(unit.groups()) if unit else "",
             "volunteers": None,
@@ -94,20 +90,20 @@ def validate(document):
         raise InvalidSource("The public calendar must contain all 52 Sundays.")
     january = date(YEAR, 1, 1)
     first_sunday = january + timedelta(days=(6 - january.weekday()) % 7)
-    fields = {"date", "kind", "team", "leader", "status", "note", "contact", "youthTeam", "volunteers"}
+    fields = {"date", "kind", "team", "leader", "note", "contact", "youthTeam", "volunteers"}
     for index, entry in enumerate(days):
         if type(entry) is not dict or set(entry) != fields:
             raise InvalidSource(f"Unexpected public fields in week {index + 1}.")
         day = first_sunday + timedelta(weeks=index)
-        kind, team, status = entry["kind"], entry["team"], entry["status"]
+        kind, team = entry["kind"], entry["team"]
         if (any(type(entry[key]) is not str for key in fields - {"volunteers"})
-                or entry["date"] != day.isoformat() or kind not in KINDS or team not in TEAMS or status not in STATUSES
+                or entry["date"] != day.isoformat() or kind not in KINDS or team not in TEAMS
                 or entry["leader"] not in LEADERS | {""} or entry["contact"] != "" or entry["volunteers"] is not None):
             raise InvalidSource(f"Invalid public value in week {index + 1}.")
         unit = entry["youthTeam"]
-        if unit and (kind != "청년부" or not re.fullmatch(r"[1-9A-D](조|팀|그룹)", unit)):
+        if unit and (kind != "청년부" or not (re.fullmatch(r"[1-9A-D](조|팀|그룹)", unit) or YOUTH_GROUPS.fullmatch(unit))):
             raise InvalidSource(f"Invalid public youth unit in week {index + 1}.")
-        if entry["note"] != public_note(day, kind, team, status):
+        if entry["note"] != public_note(day, kind, team):
             raise InvalidSource(f"Use the approved public note in week {index + 1}.")
 
 

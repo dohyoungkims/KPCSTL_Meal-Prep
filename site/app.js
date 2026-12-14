@@ -7,6 +7,8 @@
   const monthOf = date => Number(date.slice(5,7));
   const dayOf = date => Number(date.slice(8));
   const shortDate = date => monthOf(date)+'월 '+dayOf(date)+'일';
+  const SUMMER = ['2027-05-16','2027-08-22'];
+  const isSummer = date => date>=SUMMER[0]&&date<=SUMMER[1];
   function today() {
     const parts = Object.fromEntries(dateFormat.formatToParts(new Date()).map(v=>[v.type,v.value]));
     return parts.year+'-'+parts.month+'-'+parts.day;
@@ -63,13 +65,15 @@
     detail.id='sunday-'+day.date;
     const time=el('time',null,String(dayOf(day.date)).padStart(2,'0'));
     time.dateTime=day.date;time.setAttribute('aria-label',shortDate(day.date)+' 주일');time.append(el('small',null,'일'));
-    const name=el('div','day-name');
-    name.append(el('strong',null,day.team),el('small',null,day.kind==='절기'?'절기 만찬':day.kind==='청년부'?'청년부 애찬':'순 애찬'));
-    const badge=el('span','status'+(day.status==='일정 확인'?' confirmed':day.status==='교환 협의'||day.status==='확인 요청'?' pending':''),day.status||'확인 전');
+    const name=el('div','day-name'),kindLabel=el('small',null,day.kind==='절기'?'절기 만찬':day.kind==='청년부'?'청년부 애찬':'순 애찬');
+    if (isSummer(day.date)) {detail.classList.add('summer');kindLabel.append(el('span','season','여름방학'));}
+    name.append(el('strong',null,day.team),kindLabel);
+    const lead=el('span','leader');
+    if (day.leader) lead.append(el('small',null,'순장'),document.createTextNode(day.leader));
+    else if (day.youthTeam) lead.append(document.createTextNode(day.youthTeam));
     const caret=el('span','caret');caret.setAttribute('aria-hidden','true');
-    summary.append(time,name,badge,caret);
+    summary.append(time,name,lead,caret);
     const body=el('div','day-body'),info=el('dl');
-    attachInfo(info,'담당',day.leader);attachInfo(info,'청년부 담당 팀',day.youthTeam);
     if (day.volunteers !== null && day.volunteers !== undefined && day.volunteers!=='') attachInfo(info,'봉사 인원',day.volunteers+'명');
     attachInfo(info,'안내',day.note);
     if (info.children.length) body.append(info);
@@ -118,7 +122,7 @@
         if(d.leader) assignment.append(el('span',null,'순장 '+d.leader));
         else if(d.contact) assignment.append(el('span',null,'일정 연락 '+d.contact));
         if(d.youthTeam) assignment.append(el('span',null,d.youthTeam));
-        line.append(el('span',null,dayOf(d.date)+'일'),assignment,el('small',null,d.status||'확인 전'));
+        line.append(el('span',null,dayOf(d.date)+'일'),assignment,el('small',null,isSummer(d.date)?'여름방학':''));
         sec.append(line);
       });grid.append(sec);
     }

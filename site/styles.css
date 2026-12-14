@@ -103,3 +103,13 @@
   .print-assignment b{font-size:9.5pt;font-weight:650}.print-assignment span{font-size:8.5pt;color:#415145}
   .print-day small{font-size:7.5pt;color:#415145}
 }
+
+/* Leader on each row, summer-break highlight (2026-12-14) */
+.leader{display:inline-flex;align-items:baseline;gap:6px;justify-self:end;font-size:15px;font-weight:650;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.leader small{font-size:11px;font-weight:600;color:var(--muted)}
+.season{display:inline-block;margin-left:7px;padding:1px 6px;border-radius:3px;background:#f6e3b4;color:#7a5a12;font-size:11px;font-weight:700;vertical-align:1px}
+#days .day.summer{box-shadow:inset 4px 0 0 #e2a93b}
+#days .day.summer summary{background-image:linear-gradient(90deg,rgb(246 227 180 / 60%),rgb(246 227 180 / 0%) 65%)}
+.legend{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.legend .swatch{display:inline-block;width:14px;height:14px;border-radius:3px;background:#f6e3b4;box-shadow:inset 3px 0 0 #e2a93b}
+@media(max-width:470px){.leader{font-size:13px}.leader small{display:none}}
