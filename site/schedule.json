@@ -53,46 +53,6 @@
     },
     {
       "date": "2027-02-07",
-      "kind": "청년부",
-      "team": "청년부",
-      "leader": "",
-      "note": "청년부에서 학기별로 내부 담당을 정합니다.",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-02-14",
-      "kind": "순",
-      "team": "브릿지 심가네",
-      "leader": "",
-      "note": "",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-02-21",
-      "kind": "청년부",
-      "team": "청년부",
-      "leader": "",
-      "note": "청년부에서 학기별로 내부 담당을 정합니다.",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-02-28",
-      "kind": "순",
-      "team": "브릿지 이가네",
-      "leader": "",
-      "note": "",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-03-07",
       "kind": "순",
       "team": "임마누엘",
       "leader": "양희진",
@@ -102,7 +62,7 @@
       "volunteers": null
     },
     {
-      "date": "2027-03-14",
+      "date": "2027-02-14",
       "kind": "순",
       "team": "산돌",
       "leader": "장지호",
@@ -112,27 +72,27 @@
       "volunteers": null
     },
     {
-      "date": "2027-03-21",
+      "date": "2027-02-21",
       "kind": "순",
-      "team": "브릿지 조가네",
-      "leader": "",
+      "team": "브릿지",
+      "leader": "조가네 · 이가네",
       "note": "",
       "contact": "",
       "youthTeam": "",
       "volunteers": null
     },
     {
-      "date": "2027-03-28",
-      "kind": "절기",
-      "team": "봉사순 조율 중",
+      "date": "2027-02-28",
+      "kind": "청년부",
+      "team": "청년부",
       "leader": "",
-      "note": "함께 섬길 인원이 많은 순을 조율하고 있습니다. 부활절에는 담당 순이 주일 아침 음식 준비를 마무리하고 식탁 세팅과 뒷정리를 맡습니다.",
+      "note": "청년부에서 학기별로 내부 담당을 정합니다.",
       "contact": "",
       "youthTeam": "",
       "volunteers": null
     },
     {
-      "date": "2027-04-04",
+      "date": "2027-03-07",
       "kind": "순",
       "team": "오직영광",
       "leader": "서진극",
@@ -142,10 +102,50 @@
       "volunteers": null
     },
     {
+      "date": "2027-03-14",
+      "kind": "순",
+      "team": "로고스",
+      "leader": "노근형",
+      "note": "",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
+      "date": "2027-03-21",
+      "kind": "순",
+      "team": "브릿지",
+      "leader": "심가네 · 이가네",
+      "note": "",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
+      "date": "2027-03-28",
+      "kind": "절기",
+      "team": "부활절",
+      "leader": "",
+      "note": "담당 순은 조정 중입니다. 부활절에는 담당 순이 주일 아침 음식 준비를 마무리하고 식탁 세팅과 뒷정리를 맡습니다.",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
+      "date": "2027-04-04",
+      "kind": "순",
+      "team": "새창조",
+      "leader": "안성배",
+      "note": "",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
       "date": "2027-04-11",
       "kind": "순",
-      "team": "브릿지 심가네",
-      "leader": "",
+      "team": "코이노니아",
+      "leader": "오규복",
       "note": "",
       "contact": "",
       "youthTeam": "",
@@ -164,8 +164,8 @@
     {
       "date": "2027-04-25",
       "kind": "순",
-      "team": "브릿지 김가네",
-      "leader": "",
+      "team": "브릿지",
+      "leader": "김가네 · 심가네",
       "note": "",
       "contact": "",
       "youthTeam": "",
@@ -173,46 +173,6 @@
     },
     {
       "date": "2027-05-02",
-      "kind": "순",
-      "team": "로고스",
-      "leader": "노근형",
-      "note": "",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-05-09",
-      "kind": "순",
-      "team": "브릿지 이가네",
-      "leader": "",
-      "note": "",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-05-16",
-      "kind": "순",
-      "team": "새창조",
-      "leader": "안성배",
-      "note": "",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-05-23",
-      "kind": "순",
-      "team": "코이노니아",
-      "leader": "오규복",
-      "note": "",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-05-30",
       "kind": "순",
       "team": "디모데",
       "leader": "기영재",
@@ -222,10 +182,50 @@
       "volunteers": null
     },
     {
-      "date": "2027-06-06",
+      "date": "2027-05-09",
       "kind": "순",
       "team": "샬롬",
       "leader": "박철재",
+      "note": "",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
+      "date": "2027-05-16",
+      "kind": "순",
+      "team": "코너스톤",
+      "leader": "안상남",
+      "note": "",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
+      "date": "2027-05-23",
+      "kind": "순",
+      "team": "엘리에셀",
+      "leader": "김선중",
+      "note": "",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
+      "date": "2027-05-30",
+      "kind": "순",
+      "team": "임마누엘",
+      "leader": "양희진",
+      "note": "",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
+      "date": "2027-06-06",
+      "kind": "순",
+      "team": "산돌",
+      "leader": "장지호",
       "note": "",
       "contact": "",
       "youthTeam": "",
@@ -244,46 +244,6 @@
     {
       "date": "2027-06-20",
       "kind": "순",
-      "team": "코너스톤",
-      "leader": "안상남",
-      "note": "",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-06-27",
-      "kind": "순",
-      "team": "엘리에셀",
-      "leader": "김선중",
-      "note": "",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-07-04",
-      "kind": "순",
-      "team": "임마누엘",
-      "leader": "양희진",
-      "note": "",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-07-11",
-      "kind": "순",
-      "team": "산돌",
-      "leader": "장지호",
-      "note": "",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-07-18",
-      "kind": "순",
       "team": "오직영광",
       "leader": "서진극",
       "note": "",
@@ -292,7 +252,7 @@
       "volunteers": null
     },
     {
-      "date": "2027-07-25",
+      "date": "2027-06-27",
       "kind": "순",
       "team": "로고스",
       "leader": "노근형",
@@ -302,7 +262,7 @@
       "volunteers": null
     },
     {
-      "date": "2027-08-01",
+      "date": "2027-07-04",
       "kind": "순",
       "team": "새창조",
       "leader": "안성배",
@@ -312,7 +272,7 @@
       "volunteers": null
     },
     {
-      "date": "2027-08-08",
+      "date": "2027-07-11",
       "kind": "순",
       "team": "코이노니아",
       "leader": "오규복",
@@ -322,7 +282,7 @@
       "volunteers": null
     },
     {
-      "date": "2027-08-15",
+      "date": "2027-07-18",
       "kind": "순",
       "team": "디모데",
       "leader": "기영재",
@@ -332,7 +292,7 @@
       "volunteers": null
     },
     {
-      "date": "2027-08-22",
+      "date": "2027-07-25",
       "kind": "순",
       "team": "샬롬",
       "leader": "박철재",
@@ -342,17 +302,7 @@
       "volunteers": null
     },
     {
-      "date": "2027-08-29",
-      "kind": "순",
-      "team": "엘리에셀",
-      "leader": "김선중",
-      "note": "",
-      "contact": "",
-      "youthTeam": "",
-      "volunteers": null
-    },
-    {
-      "date": "2027-09-05",
+      "date": "2027-08-01",
       "kind": "순",
       "team": "코너스톤",
       "leader": "안상남",
@@ -362,7 +312,47 @@
       "volunteers": null
     },
     {
-      "date": "2027-09-12",
+      "date": "2027-08-08",
+      "kind": "순",
+      "team": "엘리에셀",
+      "leader": "김선중",
+      "note": "",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
+      "date": "2027-08-15",
+      "kind": "순",
+      "team": "임마누엘",
+      "leader": "양희진",
+      "note": "",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
+      "date": "2027-08-22",
+      "kind": "순",
+      "team": "산돌",
+      "leader": "장지호",
+      "note": "",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
+      "date": "2027-08-29",
+      "kind": "순",
+      "team": "오직영광",
+      "leader": "서진극",
+      "note": "",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
+      "date": "2027-09-05",
       "kind": "청년부",
       "team": "청년부",
       "leader": "",
@@ -372,10 +362,20 @@
       "volunteers": null
     },
     {
+      "date": "2027-09-12",
+      "kind": "순",
+      "team": "로고스",
+      "leader": "노근형",
+      "note": "",
+      "contact": "",
+      "youthTeam": "",
+      "volunteers": null
+    },
+    {
       "date": "2027-09-19",
       "kind": "순",
-      "team": "브릿지 김가네",
-      "leader": "",
+      "team": "브릿지",
+      "leader": "김가네 · 이가네",
       "note": "",
       "contact": "",
       "youthTeam": "",
@@ -384,8 +384,8 @@
     {
       "date": "2027-09-26",
       "kind": "순",
-      "team": "임마누엘",
-      "leader": "양희진",
+      "team": "새창조",
+      "leader": "안성배",
       "note": "",
       "contact": "",
       "youthTeam": "",
@@ -404,8 +404,8 @@
     {
       "date": "2027-10-10",
       "kind": "순",
-      "team": "산돌",
-      "leader": "장지호",
+      "team": "코이노니아",
+      "leader": "오규복",
       "note": "",
       "contact": "",
       "youthTeam": "",
@@ -413,10 +413,10 @@
     },
     {
       "date": "2027-10-17",
-      "kind": "순",
-      "team": "브릿지 조가네",
+      "kind": "청년부",
+      "team": "청년부",
       "leader": "",
-      "note": "",
+      "note": "청년부에서 학기별로 내부 담당을 정합니다.",
       "contact": "",
       "youthTeam": "",
       "volunteers": null
@@ -424,8 +424,8 @@
     {
       "date": "2027-10-24",
       "kind": "순",
-      "team": "브릿지 심가네",
-      "leader": "",
+      "team": "브릿지",
+      "leader": "심가네 · 조가네",
       "note": "",
       "contact": "",
       "youthTeam": "",
@@ -454,8 +454,8 @@
     {
       "date": "2027-11-14",
       "kind": "순",
-      "team": "브릿지 이가네",
-      "leader": "",
+      "team": "디모데",
+      "leader": "기영재",
       "note": "",
       "contact": "",
       "youthTeam": "",
@@ -464,9 +464,9 @@
     {
       "date": "2027-11-21",
       "kind": "절기",
-      "team": "오직영광",
-      "leader": "서진극",
-      "note": "",
+      "team": "추수감사주일",
+      "leader": "",
+      "note": "추수감사 애찬을 준비하는 주일입니다. 담당 순은 조정 중입니다.",
       "contact": "",
       "youthTeam": "",
       "volunteers": null
@@ -474,8 +474,8 @@
     {
       "date": "2027-11-28",
       "kind": "순",
-      "team": "브릿지 김가네",
-      "leader": "",
+      "team": "브릿지",
+      "leader": "김가네 · 조가네",
       "note": "",
       "contact": "",
       "youthTeam": "",
@@ -483,10 +483,10 @@
     },
     {
       "date": "2027-12-05",
-      "kind": "청년부",
-      "team": "청년부",
-      "leader": "",
-      "note": "청년부에서 학기별로 내부 담당을 정합니다.",
+      "kind": "순",
+      "team": "샬롬",
+      "leader": "박철재",
+      "note": "",
       "contact": "",
       "youthTeam": "",
       "volunteers": null
@@ -494,8 +494,8 @@
     {
       "date": "2027-12-12",
       "kind": "순",
-      "team": "브릿지 조가네",
-      "leader": "",
+      "team": "코너스톤",
+      "leader": "안상남",
       "note": "",
       "contact": "",
       "youthTeam": "",
@@ -504,9 +504,9 @@
     {
       "date": "2027-12-19",
       "kind": "순",
-      "team": "새창조",
-      "leader": "안성배",
-      "note": "성탄 애찬일 후보입니다. 교회 일정이 정해지면 해당 주일의 순이 음식 마무리와 식탁 세팅, 뒷정리를 맡습니다.",
+      "team": "엘리에셀",
+      "leader": "김선중",
+      "note": "",
       "contact": "",
       "youthTeam": "",
       "volunteers": null
@@ -514,9 +514,9 @@
     {
       "date": "2027-12-26",
       "kind": "순",
-      "team": "코이노니아",
-      "leader": "오규복",
-      "note": "성탄 애찬일 후보입니다. 교회 일정이 정해지면 해당 주일의 순이 음식 마무리와 식탁 세팅, 뒷정리를 맡습니다.",
+      "team": "임마누엘",
+      "leader": "양희진",
+      "note": "",
       "contact": "",
       "youthTeam": "",
       "volunteers": null

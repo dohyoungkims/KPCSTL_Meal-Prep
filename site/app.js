@@ -69,7 +69,7 @@
     if (isSummer(day.date)) {detail.classList.add('summer');kindLabel.append(el('span','season','여름방학'));}
     name.append(el('strong',null,day.team),kindLabel);
     const lead=el('span','leader');
-    if (day.leader) lead.append(el('small',null,'순장'),document.createTextNode(day.leader));
+    if (day.leader) {if (day.team!=='브릿지') lead.append(el('small',null,'순장'));lead.append(document.createTextNode(day.leader));}
     else if (day.youthTeam) lead.append(document.createTextNode(day.youthTeam));
     const caret=el('span','caret');caret.setAttribute('aria-hidden','true');
     summary.append(time,name,lead,caret);
@@ -119,7 +119,7 @@
       state.days.filter(d=>monthOf(d.date)===m).forEach(d=>{
         const line=el('div','print-day'),assignment=el('div','print-assignment');
         assignment.append(el('b',null,d.team));
-        if(d.leader) assignment.append(el('span',null,'순장 '+d.leader));
+        if(d.leader) assignment.append(el('span',null,(d.team==='브릿지'?'':'순장 ')+d.leader));
         else if(d.contact) assignment.append(el('span',null,'일정 연락 '+d.contact));
         if(d.youthTeam) assignment.append(el('span',null,d.youthTeam));
         line.append(el('span',null,dayOf(d.date)+'일'),assignment,el('small',null,isSummer(d.date)?'여름방학':''));

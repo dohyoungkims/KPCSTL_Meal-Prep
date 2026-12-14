@@ -20,14 +20,15 @@ KINDS = {"순", "청년부", "절기"}
 TEAMS = {
     "샬롬", "코너스톤", "산돌", "새창조", "코이노니아", "임마누엘", "오직영광",
     "엘리에셀·로고스", "엘리에셀", "로고스", "디모데", "EM", "청년부",
-    "브릿지 A그룹", "브릿지 B그룹", "봉사순 조율 중", "추수감사주일", "부활절",
-    "브릿지 김가네", "브릿지 심가네", "브릿지 조가네", "브릿지 이가네",
+    "브릿지", "추수감사주일", "부활절",
 }
 LEADERS = {"박철재", "안상남", "장지호", "안성배", "오규복", "양희진", "서진극",
            "김선중·노근형", "김선중", "노근형", "기영재", "김인호", "김미아"}
 YOUTH_UNIT = re.compile(r"(?:청년부\s*)?([1-9]|[A-D])\s*(조|팀|그룹)")
 # 청년부 serving groups named by their 순, e.g. "태영순 · 가영순"
 YOUTH_GROUPS = re.compile(r"[가-힣]{1,6}순(?: · [가-힣]{1,6}순){0,3}")
+# Bridge serves as two different 가네 together (or one), shown where a 순장 name would be
+BRIDGE_PAIR = re.compile(r"(김가네|심가네|조가네|이가네)(?: · (?!\1)(김가네|심가네|조가네|이가네))?")
 SCHEDULE_HEADERS = {1: "주일", 2: "구분", 3: "담당 순 / 부서", 4: "순장명¹", 13: "청년부 내부 담당"}
 
 
@@ -42,12 +43,9 @@ def label(value):
 def public_note(day, kind, team):
     if day == date(YEAR, 3, 28):
         role = "부활절에는 담당 순이 주일 아침 음식 준비를 마무리하고 식탁 세팅과 뒷정리를 맡습니다."
-        return ("함께 섬길 인원이 많은 순을 조율하고 있습니다. " + role
-                if team == "봉사순 조율 중" else role)
-    if day in (date(YEAR, 12, 19), date(YEAR, 12, 26)):
-        return "성탄 애찬일 후보입니다. 교회 일정이 정해지면 해당 주일의 순이 음식 마무리와 식탁 세팅, 뒷정리를 맡습니다."
+        return "담당 순은 조정 중입니다. " + role if team == "부활절" else role
     if kind == "절기" and team == "추수감사주일":
-        return "추수감사 애찬을 준비하는 주일입니다."
+        return "추수감사 애찬을 준비하는 주일입니다. 담당 순은 조정 중입니다."
     if kind == "청년부":
         return "청년부에서 학기별로 내부 담당을 정합니다."
     return ""
@@ -65,15 +63,16 @@ def read_days(sheet):
         kind, team, leader = map(label, row[1:4])
         if not isinstance(day, date) or kind not in KINDS or team not in TEAMS:
             raise InvalidSource(f"Review the date, category or public team label in schedule row {row_number}.")
-        unit = YOUTH_UNIT.fullmatch(label(row[12])) if kind == "청년부" else None
+        youth = label(row[12]) if kind == "청년부" else ""
+        unit = YOUTH_UNIT.fullmatch(youth)
         days.append({
             "date": day.isoformat(),
             "kind": kind,
             "team": team,
-            "leader": leader if leader in LEADERS else "",
+            "leader": leader if leader in LEADERS or (team == "브릿지" and BRIDGE_PAIR.fullmatch(leader)) else "",
             "note": public_note(day, kind, team),
             "contact": "",
-            "youthTeam": "".join(unit.groups()) if unit else "",
+            "youthTeam": "".join(unit.groups()) if unit else (youth if YOUTH_GROUPS.fullmatch(youth) else ""),
             "volunteers": None,
         })
     days.sort(key=lambda entry: entry["date"])
@@ -98,7 +97,8 @@ def validate(document):
         kind, team = entry["kind"], entry["team"]
         if (any(type(entry[key]) is not str for key in fields - {"volunteers"})
                 or entry["date"] != day.isoformat() or kind not in KINDS or team not in TEAMS
-                or entry["leader"] not in LEADERS | {""} or entry["contact"] != "" or entry["volunteers"] is not None):
+                or not (entry["leader"] in LEADERS | {""} or (team == "브릿지" and BRIDGE_PAIR.fullmatch(entry["leader"])))
+                or entry["contact"] != "" or entry["volunteers"] is not None):
             raise InvalidSource(f"Invalid public value in week {index + 1}.")
         unit = entry["youthTeam"]
         if unit and (kind != "청년부" or not (re.fullmatch(r"[1-9A-D](조|팀|그룹)", unit) or YOUTH_GROUPS.fullmatch(unit))):
