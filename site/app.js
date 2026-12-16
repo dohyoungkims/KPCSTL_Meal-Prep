@@ -32,6 +32,7 @@
     $('team').replaceChildren(option('','전체 순 / 부서'),...teams.map(t=>option(t,t)));
     $('team').value=state.team;
   }
+  function feastOf(d) {if(d.kind!=='절기')return '';const m=/^(\S+) 특별 애찬/.exec(d.note||'');return m?m[1]+' 특별 애찬':'절기 만찬';}
   function drawUpcoming() {
     upcoming=state.days.find(d=>d.date>=today());
     const container=$('next-value');
@@ -41,6 +42,7 @@
       return;
     }
     container.replaceChildren(el('span','next-date',shortDate(upcoming.date)),el('strong','next-team',upcoming.team));
+    if(feastOf(upcoming))container.append(el('span','next-feast',feastOf(upcoming)));
     $('next-open').hidden=false;
   }
   function restoreSchedule() {
@@ -65,7 +67,7 @@
     detail.id='sunday-'+day.date;
     const time=el('time',null,String(dayOf(day.date)).padStart(2,'0'));
     time.dateTime=day.date;time.setAttribute('aria-label',shortDate(day.date)+' 주일');time.append(el('small',null,'일'));
-    const name=el('div','day-name'),kindLabel=el('small',null,day.kind==='절기'?'절기 만찬':day.kind==='청년부'?'청년부 애찬':'순 애찬');
+    const name=el('div','day-name'),kindLabel=el('small',null,day.kind==='절기'?feastOf(day):day.kind==='청년부'?'청년부 애찬':'순 애찬');
     if (isSummer(day.date)) {detail.classList.add('summer');kindLabel.append(el('span','season','여름방학'));}
     name.append(el('strong',null,day.team),kindLabel);
     const lead=el('span','leader');
@@ -122,7 +124,7 @@
         if(d.leader) assignment.append(el('span',null,(d.team==='브릿지'?'':'순장 ')+d.leader));
         else if(d.contact) assignment.append(el('span',null,'일정 연락 '+d.contact));
         if(d.youthTeam) assignment.append(el('span',null,d.youthTeam));
-        line.append(el('span',null,dayOf(d.date)+'일'),assignment,el('small',null,isSummer(d.date)?'여름방학':''));
+        line.append(el('span',null,dayOf(d.date)+'일'),assignment,el('small',null,isSummer(d.date)?'여름방학':feastOf(d)));
         sec.append(line);
       });grid.append(sec);
     }

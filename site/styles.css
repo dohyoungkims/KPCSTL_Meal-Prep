@@ -113,3 +113,4 @@
 .legend{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;color:var(--muted)}
 .legend .swatch{display:inline-block;width:14px;height:14px;border-radius:3px;background:#f6e3b4;box-shadow:inset 3px 0 0 #e2a93b}
 @media(max-width:470px){.leader{font-size:13px}.leader small{display:none}}
+.next-feast{font-size:12px;font-weight:700;color:#e9b681;white-space:nowrap}
