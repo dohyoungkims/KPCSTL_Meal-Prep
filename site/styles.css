@@ -119,3 +119,7 @@
 .group-dates a{display:inline-grid;place-items:center;min-width:42px;min-height:44px;font-weight:650;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:4px}
 .group-dates a[aria-current],.group-dates a:hover,.group-dates a:focus-visible{background:var(--ink);color:#fff;text-decoration:none}
 .legend .swatch{flex-shrink:0}
+
+.calendar-link{margin-left:auto;min-height:44px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;color:var(--deep)}
+.calendar-link:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:390px){.calendar-link{font-size:13px;gap:4px}.day-name strong,.leader{overflow-wrap:anywhere}}

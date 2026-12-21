@@ -20,9 +20,11 @@
     return node;
   }
   function option(value,label) {const node=el('option',null,label);node.value=value;return node;}
+  const teamsOf = day => day.team.split(' · ');
+  const matchesGroup = (day,group) => day.team===group || teamsOf(day).includes(group);
   function populateControls() {
     $('month').replaceChildren(...Array.from({length:12},(_,i)=>option(i+1,state.year+'년 '+(i+1)+'월')));
-    const teams=[...new Set(state.days.map(d=>d.team).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
+    const teams=[...new Set(state.days.flatMap(teamsOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
     if (!teams.includes(state.team)) state.team='';
     $('team').replaceChildren(option('','전체 순 / 부서'),...teams.map(t=>option(t,t)));
     $('team').value=state.team;
@@ -46,9 +48,9 @@
     const month=Number(query.get('month')),requestedGroup=query.get('group');
     if(month>=1&&month<=12)state.month=month;
     state.annual=query.get('view')==='year';
-    if(requestedGroup&&state.days.some(day=>day.team===requestedGroup))state.team=requestedGroup;
+    if(requestedGroup&&state.days.some(day=>matchesGroup(day,requestedGroup)))state.team=requestedGroup.split(' · ')[0];
     if(target) {
-      if(state.team&&target.team!==state.team)state.team='';
+      if(state.team&&!matchesGroup(target,state.team))state.team='';
       if(!state.annual)state.month=monthOf(target.date);
     }
     return target;
@@ -67,6 +69,7 @@
     name.append(el('strong',null,day.team),kindLabel);
     const lead=el('span','leader');
     if (day.leader) {if (day.team!=='브릿지') lead.append(el('small',null,'순장'));lead.append(document.createTextNode(day.leader));}
+    else if (day.contact) {lead.append(el('small',null,'담당'),document.createTextNode(day.contact));}
     else if (day.youthTeam) lead.append(document.createTextNode(day.youthTeam));
     const caret=el('span','caret');caret.setAttribute('aria-hidden','true');
     summary.append(time,name,lead,caret);
@@ -74,8 +77,8 @@
     if (day.volunteers !== null && day.volunteers !== undefined && day.volunteers!=='') attachInfo(info,'봉사 인원',day.volunteers+'명');
     attachInfo(info,'안내',day.note);
     if (isSummer(day.date)) attachInfo(info,'여름방학','5/16–8/22 예정 · 추후 확정');
-    for (const group of day.team.split(' · ')) {
-      const dates=state.days.filter(d=>d.team.split(' · ').includes(group));
+    for (const group of teamsOf(day)) {
+      const dates=state.days.filter(d=>teamsOf(d).includes(group));
       const links=el('dd','group-dates');
       for (const d of dates) {
         const label=monthOf(d.date)+'/'+dayOf(d.date);
@@ -101,7 +104,7 @@
     $('annual-label').hidden=!state.annual;$('date-nav').hidden=state.annual;
     $('previous').disabled=state.month===1;$('following').disabled=state.month===12;
     $('month').value=String(state.month);$('team').value=state.team;
-    const selected=state.days.filter(d=>(state.annual||monthOf(d.date)===state.month)&&(!state.team||d.team===state.team));
+    const selected=state.days.filter(d=>(state.annual||monthOf(d.date)===state.month)&&(!state.team||matchesGroup(d,state.team)));
     const count=selected.length;
     if (count && state.annual) {
       for(let month=1;month<=12;month++){
