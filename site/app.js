@@ -67,6 +67,9 @@
     const name=el('div','day-name'),kindLabel=el('small',null,day.kind==='절기'?feastOf(day):day.kind==='청년부'?'청년부 애찬':'순 애찬');
     if (isSummer(day.date)) {detail.classList.add('summer');kindLabel.append(el('span','season','여름방학 예정'));}
     name.append(el('strong',null,day.team),kindLabel);
+    if (day.kind==='절기' && ['청년부','브릿지'].includes(day.team)) {
+      name.append(el('small',null,day.team+' 메뉴 준비 없음'));
+    }
     const lead=el('span','leader');
     if (day.leader) {if (day.team!=='브릿지') lead.append(el('small',null,'순장'));lead.append(document.createTextNode(day.leader));}
     else if (day.contact) {lead.append(el('small',null,'담당'),document.createTextNode(day.contact));}

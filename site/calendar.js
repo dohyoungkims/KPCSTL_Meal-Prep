@@ -66,7 +66,11 @@ function preview(btn){
  const left=b.right+w+24<innerWidth?b.right+10:b.left>w+20?b.left-w-10:innerWidth/2-w/2;
  pop.style.left=Math.max(10,left)+'px';pop.style.top=Math.max(10,Math.min(innerHeight-h-12,b.top-12))+'px';
 }
+function feastTeam(r){
+ return /부활|추수감사/.test(r.event)?(r.who==='브릿지 전체'?r.who:r.name):'';
+}
 function detail(r,p){
+ if(feastTeam(r))return r.event+' · 메뉴 준비 없음';
  let partner=r.members.filter(n=>n!==p.name).join(' · ');
  let text=r.event||partner&&partner+((partner.charCodeAt(partner.length-1)-44032)%28?'과':'와')+' 함께'||r.who&&r.who!==p.leader&&r.who||['첫째 주','둘째 주','셋째 주','넷째 주','다섯째 주'][Math.floor((r.d-1)/7)];
  return r.pending?'일정 조율 중':r.iso>='2027-05-16'&&r.iso<='2027-08-22'?(partner?text+' · ':'')+'여름방학 예정':text;
@@ -100,10 +104,16 @@ function groups(name){
  html='<div class="profilehead"><h2><span class="overline">By group</span>순별 섬김</h2><button class="plain" data-page="year">연간 일정 보기</button></div><div class="directory">'+all.map((p,i)=>'<button style="'+pal(i)+'" data-team="'+esc(p.name)+'"><span>'+p.rows.length+'회</span><strong>'+esc(p.name)+'</strong><p>'+esc(p.rows.map(r=>r.short+(r.pending?'*':'')).join('　'))+'</p></button>').join('')+'</div>'+(roster.some(r=>r.pending)?'<p class="hint">* 일정 조율 중</p>':'');
  }else{
  const p=people.get(name);
- const special=roster.filter(r=>/부활|추수감사/.test(r.event)).map(r=>r.short).join(' · ');
+ const special=roster.filter(feastTeam).map(r=>r.short).join(' · ');
  const extra=name==='EM'?'테이블 세팅과 물, 컵, 쓰레기 정리를 맡습니다.':p.rows[0].cat==='순'?'각 순에서 메뉴 한 가지를 준비합니다.':'';
  html='<article class="profile"><button class="plain" data-return>← 연간 일정</button><div class="profilehead"><h2 id="ptitle" tabindex="-1"><span class="overline">2027　/　순별 섬김</span>'+esc(p.name)+'<small>'+esc(p.leader)+(p.leader?'　·　':'')+'총 '+p.rows.length+'회</small></h2><select id="select" aria-label="다른 순 보기">'+all.map(t=>'<option '+(name===t.name?'selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></div>';
- html+=p.rows.map(r=>'<button class="cardline" data-date="'+r.iso+'" aria-label="'+r.label+' 연간 일정으로 이동"><b>'+r.label+'</b><span>'+esc(detail(r,p))+(r.note&&!r.pending?'<small>'+esc(r.note)+'</small>':'')+'</span>'+arrow+'</button>').join('');
+ html+=p.rows.map(r=>{
+   const team=feastTeam(r);
+   const label=(team?team+' · ':'')+detail(r,p);
+   const note=team?'상차림 · 배식 · 주방 정리':r.pending?'':r.note;
+   const cue=team?' '+label+' · '+note+'.':'';
+   return '<button class="cardline" data-date="'+r.iso+'" aria-label="'+r.label+esc(cue)+' 연간 일정으로 이동"><b>'+r.label+'</b><span>'+esc(label)+(note?'<small>'+esc(note)+'</small>':'')+'</span>'+arrow+'</button>';
+ }).join('');
  if(extra&&special)html+='<p class="subnote">특별 애찬　'+special+'　'+extra+'</p>';
  html+='</article>';
  }
@@ -111,9 +121,10 @@ function groups(name){
  if(name)$('#select').onchange=e=>view('groups',true,e.target.value);
 }
 function feasts(){
- $('#events').innerHTML='<div class="events">'+roster.filter(r=>/부활|추수감사/.test(r.event)).map(r=>{
+ $('#events').innerHTML='<div class="events">'+roster.filter(feastTeam).map(r=>{
  const east=r.event.includes('부활');
- return '<article class="panel" style="'+pal(east?2:10)+'"><span class="overline">'+(east?'Easter':'Thanksgiving')+'</span><h2>'+esc(r.event)+'　'+r.short+'</h2><p>'+esc(r.note)+'</p></article>';
+ const team=feastTeam(r);
+ return '<article class="panel" style="'+pal(east?2:10)+'"><span class="overline">'+(east?'Easter':'Thanksgiving')+'</span><h2>'+esc(r.event)+'　'+r.short+'</h2><h3>'+esc(team)+' · 메뉴 준비 없음</h3><p>'+esc(r.note)+'</p></article>';
  }).join('')+'</div>';
 }
 function view(page,scroll=true,name=''){
